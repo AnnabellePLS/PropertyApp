@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PropertyApp.View.DetailsPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#1E1E1E">
+
+    <Grid>
+        <!-- Full-Screen Property Image -->
+        <Image Source="{Binding SelectedProperty.DefaultImage}"
+               Aspect="AspectFill"
+               VerticalOptions="Fill"
+               HorizontalOptions="Fill" />
+
+        <!-- Top Back Button -->
+        <Border WidthRequest="45"
+                HeightRequest="45"
+                StrokeShape="RoundRectangle 12"
+                StrokeThickness="0"
+                BackgroundColor="#CCFFFFFF"
+                HorizontalOptions="Start"
+                VerticalOptions="Start"
+                Margin="20,20,0,0">
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding CloseCommand}" />
+            </Border.GestureRecognizers>
+            <Label Text="←"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="#1E1E1E"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center" />
+        </Border>
+
+        <!-- Right Thumbnail Strip (SideView) -->
+        <Border x:Name="SideView"
+                WidthRequest="75"
+                StrokeShape="RoundRectangle 20"
+                StrokeThickness="0"
+                BackgroundColor="#E6FFFFFF"
+                HorizontalOptions="End"
+                VerticalOptions="Center"
+                Margin="0,0,20,80"
+                Padding="8">
+            <VerticalStackLayout Spacing="10">
+                <CollectionView ItemsSource="{Binding SelectedProperty.Images}"
+                                HeightRequest="210"
+                                SelectionMode="None">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border WidthRequest="58"
+                                    HeightRequest="58"
+                                    StrokeShape="RoundRectangle 12"
+                                    StrokeThickness="0">
+                                <Image Source="{Binding .}" Aspect="AspectFill" />
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+                <Label Text="+More"
+                       FontSize="12"
+                       FontAttributes="Bold"
+                       TextColor="#1E1E1E"
+                       HorizontalOptions="Center" />
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Bottom Details Card (PopView) -->
+        <Border x:Name="PopView"
+                StrokeShape="RoundRectangle 30,30,0,0"
+                StrokeThickness="0"
+                BackgroundColor="White"
+                VerticalOptions="End"
+                Padding="25,25,25,30">
+            <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto" RowSpacing="10" ColumnSpacing="15">
+                <Label Grid.Row="0" Grid.Column="0"
+                       Text="{Binding SelectedProperty.Address}"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="#1E1E1E" />
+
+                <Label Grid.Row="1" Grid.Column="0"
+                       Text="{Binding SelectedProperty.Price}"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="#FF6B4A" />
+
+                <Button Grid.Row="0" Grid.RowSpan="2" Grid.Column="1"
+                        Text="Buy Now"
+                        BackgroundColor="#1E1E1E"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="15"
+                        HeightRequest="50"
+                        Padding="25,0"
+                        VerticalOptions="Center" />
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>

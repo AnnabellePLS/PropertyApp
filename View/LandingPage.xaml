@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PropertyApp.View.LandingPage"
+              NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#F6F6F6">
+
+    <Grid RowDefinitions="Auto, Auto, *" RowSpacing="20" Padding="20,20,20,0">
+
+        <!-- Header -->
+        <VerticalStackLayout Grid.Row="0" Spacing="5">
+            <Label Text="Find your" FontSize="28" TextColor="#1E1E1E" />
+            <Label Text="Dream Home" FontSize="32" FontAttributes="Bold" TextColor="#1E1E1E" />
+        </VerticalStackLayout>
+
+        <!-- Category RadioButtons -->
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Sections}"
+                        HeightRequest="45"
+                        SelectionMode="None">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Horizontal" ItemSpacing="25" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <RadioButton Content="{Binding .}" GroupName="Sections">
+                        <RadioButton.ControlTemplate>
+                            <ControlTemplate>
+                                <Grid RowDefinitions="Auto, Auto" RowSpacing="4">
+                                    <Label x:Name="TextLabel"
+                                           Text="{TemplateBinding Content}"
+                                           FontSize="16"
+                                           TextColor="#808080" />
+                                    <BoxView x:Name="Indicator"
+                                             Grid.Row="1"
+                                             HeightRequest="3"
+                                             WidthRequest="20"
+                                             HorizontalOptions="Start"
+                                             Color="#FF6B4A"
+                                             IsVisible="False" />
+                                    <VisualStateManager.VisualStateGroups>
+                                        <VisualStateGroupList>
+                                            <VisualStateGroup x:Name="CheckedStates">
+                                                <VisualState x:Name="Checked">
+                                                    <VisualState.Setters>
+                                                        <Setter TargetName="TextLabel" Property="Label.TextColor" Value="#1E1E1E" />
+                                                        <Setter TargetName="TextLabel" Property="Label.FontAttributes" Value="Bold" />
+                                                        <Setter TargetName="Indicator" Property="BoxView.IsVisible" Value="True" />
+                                                    </VisualState.Setters>
+                                                </VisualState>
+                                                <VisualState x:Name="Unchecked">
+                                                    <VisualState.Setters>
+                                                        <Setter TargetName="TextLabel" Property="Label.TextColor" Value="#808080" />
+                                                        <Setter TargetName="TextLabel" Property="Label.FontAttributes" Value="None" />
+                                                        <Setter TargetName="Indicator" Property="BoxView.IsVisible" Value="False" />
+                                                    </VisualState.Setters>
+                                                </VisualState>
+                                            </VisualStateGroup>
+                                        </VisualStateGroupList>
+                                    </VisualStateManager.VisualStateGroups>
+                                </Grid>
+                            </ControlTemplate>
+                        </RadioButton.ControlTemplate>
+                    </RadioButton>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- 2-Column Property Grid -->
+        <ScrollView Grid.Row="2">
+            <FlexLayout Direction="Row"
+                        Wrap="Wrap"
+                        JustifyContent="SpaceBetween"
+                        AlignItems="Start"
+                        BindableLayout.ItemsSource="{Binding Properties}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+                        <Border FlexLayout.Basis="48%"
+                                StrokeShape="RoundRectangle 20"
+                                StrokeThickness="0"
+                                BackgroundColor="White"
+                                HeightRequest="450"
+                                Margin="0,0,0,20">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.PropertySelected}"
+                                                      CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                            <Grid RowDefinitions="*, Auto" Padding="10">
+                                <Border StrokeShape="RoundRectangle 15" StrokeThickness="0">
+                                    <Image Source="{Binding DefaultImage}" Aspect="AspectFill" />
+                                </Border>
+                                <VerticalStackLayout Grid.Row="1" Spacing="2" Padding="5,8,5,2">
+                                    <Label Text="{Binding Price}" FontSize="16" FontAttributes="Bold" TextColor="#1E1E1E" />
+                                    <Label Text="{Binding Address}" FontSize="12" TextColor="#707070" MaxLines="1" LineBreakMode="TailTruncation" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </FlexLayout>
+        </ScrollView>
+
+    </Grid>
+</ContentPage>
+
